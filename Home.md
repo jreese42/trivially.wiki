@@ -5,7 +5,23 @@ Welcome to the trivially wiki!
 # Design Principles
 
 # Client-Server API
+The game client uses a WebSocket to communicate live data between the host and the players.  This includes all game interactions including editing the game, running the game, and players submitting answers.  This socket is associated with a specific game instance, so there is also an HTTP API which is used for creating and joining games.
+The Data flow for a Host might look like:
+    1. Host creates a new game from the UI
+    2. Client creates a new game using the HTTP API, client receives back a Game ID and Game Invite Code
+    3. Client creates WebSocket
+    4. Client sends the Game ID to join the game session
+    5. User interacts with UI to send commands via WebSocket to modify the game
+
+The data flow for a Player might look like:
+    1. Join a game using a Game Invite Code from the host
+    2. Client uses the HTTP API to request the Game ID for the Game Invite Code
+    3. Client creates WebSocket
+    4. Client sends the Game ID to join the game session
+    5. Player interacts with the UI to play the game
 
 ## HTTP API
+The HTTP API for retrieving game session details is documented on [HTTP API](https://github.com/jreese42/trivially/wiki/HTTP-API).
 
 ## WebSockets API
+The WebSockets API for game control is documented on [WebSockets API](https://github.com/jreese42/trivially/wiki/WebSockets-API).
