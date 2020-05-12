@@ -3,6 +3,11 @@ Welcome to the trivially wiki!
 # Code Structure
 
 # Design Principles
+## MVVM Client Design
+The design of the web client uses Model-View-Viewmodel.  The Model is responsible for containing the data about the game as well as syncronizing the game state via the WebSockets API.  The View is the UI for the game client.  The Viewmodel is responsible for controlling the display of the Model within the View.
+
+## Testing
+We should probably do some unit testing.  Testing framework TBD.
 
 # Client-Server API
 The game client uses a WebSocket to communicate live data between the host and the players.  This includes all game interactions including editing the game, running the game, and players submitting answers.  This socket is associated with a specific game instance, so there is also an HTTP API which is used for creating and joining games.
