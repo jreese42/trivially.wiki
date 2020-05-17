@@ -5,6 +5,7 @@ Welcome to the trivially wiki!
 # Design Principles
 ## MVVM Client Design
 The design of the web client uses Model-View-Viewmodel.  The Model is responsible for containing the data about the game as well as syncronizing the game state via the WebSockets API.  The View is the UI for the game client.  The Viewmodel is responsible for controlling the display of the Model within the View.
+
 The model is a JSON structure sent by the backend to the client.  It is represented in the client with an ES6 class which is also responsible for managing the websocket.  The View is templated HTML written with Pug.  The Viewmodel is React which will receive the Model via the websocket and render it using a compiled Pug template.
 
 ## Testing
